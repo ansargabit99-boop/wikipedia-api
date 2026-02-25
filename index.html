@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holiday API</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f9f9f9;
+      background-image: url(https://voca-land.sgp1.cdn.digitaloceanspaces.com/43844/1649564104213/4845f376eda8500ae6f025516e6dac18d0fd1fbbe9a761aa8d1ca577447248b8.jpeg);
+      background-repeat: no-repeat;
+      background-size: cover;
+      max-width: 600px;
+      margin: 80px auto;
+      padding: 20px;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    .par {
+      background: #fff;
+      padding: 15px;
+      border-left: 3px solid #333;
+      min-height: 40px;
+    }
+  </style>
+</head>
+<body>
+  <input type="text" placeholder="Enter country code (US, IN, GB)">
+  <p class="par"></p>
+
+  <script>
+    const inputElement = document.querySelector('input');
+
+    async function getData() {
+      try {
+        const response = await fetch(
+          `https://calendarific.com/api/v2/holidays?api_key=iHGGRTFF4WS80iYg3e7n30h1C1ON69s1&country=US&year=2026`
+        );
+
+        const data = await response.json();
+        return data;
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    inputElement.addEventListener('change', async () => {
+      const countryCode = inputElement.value.toUpperCase();
+      const data = await getData();
+      console.log(data)
+      const filtered = data.response.holidays.find(e=>e.name.toUpperCase() === countryCode)
+      document.querySelector('.par').innerHTML = filtered.description
+    });
+    
+  </script>
+
+</body>
+</html>
